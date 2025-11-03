@@ -33,6 +33,7 @@ class LottoTicketsTest {
     }
 
     @Test
+    @SuppressWarnings("DataFlowIssue")
     @DisplayName("null 리스트로 생성 시 예외 발생")
     void null_list_throws_exception() {
         assertThatThrownBy(() -> new LottoTickets(null))

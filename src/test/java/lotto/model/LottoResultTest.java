@@ -50,6 +50,7 @@ class LottoResultTest {
     }
 
     @Test
+    @SuppressWarnings("ConstantConditions")
     @DisplayName("counts() 반환 맵이 불변인지 (UnsupportedOperationException 발생)")
     void testCountsMapIsImmutable() {
         Map<LottoRank, Integer> counts = new EnumMap<>(LottoRank.class);

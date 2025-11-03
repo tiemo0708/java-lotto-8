@@ -111,9 +111,7 @@ class LottoControllerTest {
         private final double rate;
 
         FakeService(LottoTickets tickets, LottoResult result, double rate) {
-            super(new LottoNumberGenerator() {
-                @Override public List<Integer> generate() { return List.of(1,2,3,4,5,6); }
-            });
+            super(() -> List.of(1,2,3,4,5,6));
             this.tickets = tickets;
             this.result = result;
             this.rate = rate;
@@ -151,7 +149,7 @@ class LottoControllerTest {
 
         // then
         assertEquals(2, out.printedTicketsCount);
-        assertEquals(List.of(8,21,23,41,42,43), out.printedTicketsNumbers.get(0));
+        assertEquals(List.of(8,21,23,41,42,43), out.printedTicketsNumbers.getFirst());
         assertTrue(out.printedStatisticsCalled);
         assertEquals(1, out.printedResult.countOf(LottoRank.FIFTH));
         assertEquals(62.5, out.printedProfitRate, 0.0001);
@@ -183,7 +181,7 @@ class LottoControllerTest {
 
         // then: 첫 입력에서 에러 한 번 찍혔는지
         assertFalse(out.errors.isEmpty());
-        assertEquals("[ERROR] 금액 형식이 올바르지 않습니다.", out.errors.get(0));
+        assertEquals("[ERROR] 금액 형식이 올바르지 않습니다.", out.errors.getFirst());
 
         // 이후 정상 진행되었는지
         assertEquals(1, out.printedTicketsCount);
