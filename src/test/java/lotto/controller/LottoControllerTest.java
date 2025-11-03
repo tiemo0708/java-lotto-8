@@ -1,7 +1,6 @@
 package lotto.controller;
 
 import lotto.model.*;
-import lotto.model.generator.LottoNumberGenerator;
 import lotto.service.LottoServiceImpl;
 import lotto.validation.ValidationFacade;
 import lotto.view.InputView;
